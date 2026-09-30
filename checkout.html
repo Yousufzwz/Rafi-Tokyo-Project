@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Checkout | Paolo fromTOKYO</title>
+
+  <link rel="stylesheet" href="/css/checkout.css">
+</head>
+
+<body>
+
+  <header class="checkout-header">
+    <button
+      type="button"
+      class="logo-button"
+      id="backToStoreBtn"
+    >
+      <span class="logo-main">Rafi</span>
+      <span class="logo-sub">fromTOKYO</span>
+    </button>
+  </header>
+
+
+  <main class="checkout-container">
+
+    <div class="checkout-grid">
+
+      <!-- =========================================
+           LEFT COLUMN
+      ========================================== -->
+
+      <section class="checkout-left">
+
+        <!-- COD NOTICE -->
+        <div class="cod-banner">
+
+          <div class="cod-banner-icon">
+            $
+          </div>
+
+          <div>
+            <div class="cod-banner-title">
+              Cash on Delivery (COD) Checkout
+
+              <span class="cod-badge">
+                ZERO ADVANCE
+              </span>
+            </div>
+
+            <div class="cod-banner-text">
+              Pay directly in cash to the courier when your Tokyo
+              order is delivered to your doorstep. No credit card required.
+            </div>
+          </div>
+
+        </div>
+
+
+        <form id="checkoutForm" novalidate>
+
+          <!-- =====================================
+               CONTACT
+          ====================================== -->
+
+          <div class="checkout-section">
+
+            <div class="section-heading-row">
+
+              <h2>Contact</h2>
+
+              <button
+                type="button"
+                id="demoFillBtn"
+                class="demo-fill-btn"
+              >
+                Quick Fill Demo Info
+              </button>
+
+            </div>
+
+
+            <div class="field">
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Email"
+              >
+
+              <div
+                class="error-message"
+                id="emailError"
+              ></div>
+
+            </div>
+
+
+            <label class="checkbox-row">
+
+              <input
+                type="checkbox"
+                id="marketingOptIn"
+                checked
+              >
+
+              <span>
+                Contact me about new announcements and order updates
+              </span>
+
+            </label>
+
+          </div>
+
+
+          <!-- =====================================
+               SHIPPING
+          ====================================== -->
+
+          <div class="checkout-section">
+
+            <h2>Shipping</h2>
+
+
+            <div class="field">
+
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="Full name"
+              >
+
+              <div
+                class="error-message"
+                id="fullNameError"
+              ></div>
+
+            </div>
+
+
+            <div class="field">
+
+              <label class="small-label">
+                Country or region
+              </label>
+
+              <select
+                id="country"
+                name="country"
+              >
+
+                <option value="Bangladesh">
+                  Bangladesh
+                </option>
+
+                <option value="Japan">
+                  Japan
+                </option>
+
+                <option value="United States">
+                  United States
+                </option>
+
+                <option value="United Kingdom">
+                  United Kingdom
+                </option>
+
+                <option value="Canada">
+                  Canada
+                </option>
+
+                <option value="Australia">
+                  Australia
+                </option>
+
+                <option value="Singapore">
+                  Singapore
+                </option>
+
+                <option value="Germany">
+                  Germany
+                </option>
+
+                <option value="France">
+                  France
+                </option>
+
+                <option value="United Arab Emirates">
+                  United Arab Emirates
+                </option>
+
+                <option value="Saudi Arabia">
+                  Saudi Arabia
+                </option>
+
+                <option value="India">
+                  India
+                </option>
+
+                <option value="Philippines">
+                  Philippines
+                </option>
+
+                <option value="Malaysia">
+                  Malaysia
+                </option>
+
+              </select>
+
+            </div>
+
+
+            <div class="field">
+
+              <input
+                type="text"
+                id="address1"
+                name="address1"
+                placeholder="Address line 1"
+              >
+
+              <div
+                class="error-message"
+                id="address1Error"
+              ></div>
+
+            </div>
+
+
+            <div class="field">
+
+              <input
+                type="text"
+                id="address2"
+                name="address2"
+                placeholder="Apartment, suite, unit, building (optional)"
+              >
+
+            </div>
+
+
+            <div class="two-column">
+
+              <div class="field">
+
+                <input
+                  type="text"
+                  id="city"
+                  name="city"
+                  placeholder="City"
+                >
+
+                <div
+                  class="error-message"
+                  id="cityError"
+                ></div>
+
+              </div>
+
+
+              <div class="field">
+
+                <input
+                  type="text"
+                  id="postalCode"
+                  name="postalCode"
+                  placeholder="Postal code"
+                >
+
+              </div>
+
+            </div>
+
+
+            <div class="field">
+
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="Phone (required for Cash on Delivery courier)"
+              >
+
+              <div
+                class="error-message"
+                id="phoneError"
+              ></div>
+
+
+              <p class="field-help">
+                Courier calls this number to coordinate arrival
+                and collect cash payment.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <!-- =====================================
+               DELIVERY
+          ====================================== -->
+
+          <div class="checkout-section">
+
+            <h2>Delivery</h2>
+
+            <div class="delivery-option">
+
+              <div class="delivery-left">
+
+                <input
+                  type="radio"
+                  name="deliveryMethod"
+                  checked
+                  disabled
+                >
+
+                <div>
+
+                  <div class="delivery-title">
+                    Standard Tokyo Courier
+                    (Doorstep Cash on Delivery)
+                  </div>
+
+                  <div class="delivery-description">
+                    Estimated 3–5 business days ·
+                    Tracking provided via email
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <div class="delivery-free">
+                Free
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- =====================================
+               PAYMENT
+          ====================================== -->
+
+          <div class="checkout-section">
+
+            <div class="section-heading-row">
+
+              <h2>Payment</h2>
+
+              <span class="payment-verification">
+                All transactions are verified
+              </span>
+
+            </div>
+
+
+            <div class="payment-options">
+
+              <!-- ACTIVE COD -->
+              <div class="payment-card active">
+
+                <div class="payment-card-header">
+
+                  <div class="payment-method-left">
+
+                    <div class="radio-circle">
+                      <div class="radio-dot"></div>
+                    </div>
+
+
+                    <div class="cash-icon">
+                      $
+                    </div>
+
+
+                    <span class="payment-method-name">
+                      Cash on Delivery (COD)
+                    </span>
+
+                  </div>
+
+
+                  <span class="selected-badge">
+                    Selected Method
+                  </span>
+
+                </div>
+
+
+                <div class="payment-card-body">
+
+                  <p class="payment-main-text">
+                    Pay with cash directly to the courier
+                    upon physical delivery.
+                  </p>
+
+                  <ul>
+
+                    <li>
+                      No online card or bank credentials needed.
+                    </li>
+
+                    <li>
+                      Please prepare exact cash for
+                      <strong id="codAmount">$0.00</strong>
+                      upon courier arrival.
+                    </li>
+
+                    <li>
+                      You may inspect the sealed package with
+                      the courier before handing over payment.
+                    </li>
+
+                  </ul>
+
+                </div>
+
+              </div>
+
+
+              <!-- FUTURE PAYMENT -->
+              <div class="payment-card disabled">
+
+                <div class="payment-disabled-left">
+
+                  <div class="radio-circle disabled-radio"></div>
+
+                  <span class="card-icon">
+                    ▣
+                  </span>
+
+                  <span>
+                    Credit / Debit Card & PayPal
+                  </span>
+
+                </div>
+
+
+                <span class="coming-soon">
+                  Coming Soon
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- =====================================
+               BILLING
+          ====================================== -->
+
+          <label class="checkbox-row billing-checkbox">
+
+            <input
+              type="checkbox"
+              id="billingSameAsShipping"
+              checked
+            >
+
+            <span>
+              Billing is same as shipping information
+            </span>
+
+          </label>
+
+
+          <!-- =====================================
+               NOTES
+          ====================================== -->
+
+          <div class="notes-section">
+
+            <button
+              type="button"
+              id="showNotesBtn"
+              class="notes-button"
+            >
+              💬
+              Leave a message or delivery instructions
+            </button>
+
+
+            <div
+              id="notesContainer"
+              class="notes-container hidden"
+            >
+
+              <label class="small-label">
+                Delivery instructions for courier
+              </label>
+
+              <textarea
+                id="notes"
+                rows="3"
+                placeholder="e.g. Call upon arriving at gate, or leave with reception..."
+              ></textarea>
+
+            </div>
+
+          </div>
+
+
+          <!-- =====================================
+               COMPLETE ORDER
+          ====================================== -->
+
+          <div class="complete-order-wrapper">
+
+            <button
+              type="submit"
+              id="completeOrderBtn"
+              class="complete-order-btn"
+            >
+              Complete order
+            </button>
+
+          </div>
+
+
+          <!-- =====================================
+               FOOTER
+          ====================================== -->
+
+          <div class="checkout-footer">
+
+            <p>
+              This order is handled by our Official Tokyo
+              Merchandising partner. Your package is dispatched
+              directly from Tokyo. Cash on delivery is collected
+              in local equivalent or USD at your doorstep.
+            </p>
+
+
+            <div class="footer-links">
+
+              <a href="#">Privacy Policy</a>
+
+              <a href="#">Terms of Service</a>
+
+              <a href="#">Return Policy</a>
+
+            </div>
+
+          </div>
+
+        </form>
+
+      </section>
+
+
+      <!-- =========================================
+           RIGHT COLUMN - ORDER SUMMARY
+      ========================================== -->
+
+      <aside class="checkout-right">
+
+        <div class="order-summary">
+
+          <div class="summary-header">
+
+            <h3>
+              Order Summary
+            </h3>
+
+
+            <button
+              type="button"
+              id="editBagBtn"
+              class="edit-bag-btn"
+            >
+              ← Edit Bag
+            </button>
+
+          </div>
+
+
+          <div
+            id="checkoutItems"
+            class="summary-items"
+          ></div>
+
+
+          <!-- DISCOUNT -->
+
+          <form
+            id="promoForm"
+            class="promo-form"
+          >
+
+            <div class="promo-row">
+
+              <input
+                type="text"
+                id="promoCode"
+                placeholder="Discount code"
+              >
+
+              <button type="submit">
+                Apply
+              </button>
+
+            </div>
+
+
+            <p
+              id="promoMessage"
+              class="promo-message"
+            ></p>
+
+          </form>
+
+
+          <!-- TOTALS -->
+
+          <div class="summary-totals">
+
+            <div class="summary-row">
+
+              <span id="subtotalLabel">
+                Subtotal
+              </span>
+
+              <span id="subtotalAmount">
+                $0.00
+              </span>
+
+            </div>
+
+
+            <div
+              class="summary-row discount-row hidden"
+              id="discountRow"
+            >
+
+              <span id="discountLabel">
+                Discount
+              </span>
+
+              <span id="discountAmount">
+                -$0.00
+              </span>
+
+            </div>
+
+
+            <div class="summary-row">
+
+              <span>
+                Shipping
+              </span>
+
+              <span class="free-text">
+                Free
+              </span>
+
+            </div>
+
+
+            <div class="summary-row">
+
+              <span>
+                Payment Handling
+              </span>
+
+              <span>
+                Cash on Delivery ($0.00)
+              </span>
+
+            </div>
+
+
+            <div class="summary-total">
+
+              <span>
+                Total
+              </span>
+
+              <span>
+
+                <small>USD</small>
+
+                <strong id="finalTotal">
+                  $0.00
+                </strong>
+
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- GUARANTEE -->
+
+          <div class="delivery-guarantee">
+
+            ✓
+
+            <span>
+              100% Guaranteed Delivery ·
+              Dispatched from Tokyo
+            </span>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+
+  <script src="js/checkout.js"></script>
+
+</body>
+</html>

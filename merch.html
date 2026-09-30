@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Official Merch Store | Rafi from Tokyo Streetwear & Gear</title>
+  <meta name="description" content="Shop official Rafi from Tokyo merchandise: premium Japanese streetwear hoodies, ramen graphic t-shirts, minimal dad caps, and vinyl travel stickers.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23ff007a'/><text y='.9em' font-size='80' x='10'>🗼</text></svg>">
+</head>
+<body>
+
+  <!-- REUSABLE SITE HEADER / NAVBAR -->
+  <site-header active="merch"></site-header>
+
+  <!-- MAIN MERCH CATALOG -->
+  <main class="container">
+    <div class="merch-header-row">
+      <h1 class="merch-page-title">All Products (オフィシャルグッズ)</h1>
+      <span style="font-size: 14px; color: var(--text-muted);">Worldwide Express Shipping From Tokyo</span>
+    </div>
+
+    <!-- Filter & Sort Bar -->
+    <div class="merch-filter-bar">
+      <div class="category-pills">
+        <button class="cat-btn active" onclick="cartManager.filterCategory('all', this)">All Items</button>
+        <button class="cat-btn" onclick="cartManager.filterCategory('hoodies', this)">Hoodies & Sweats</button>
+        <button class="cat-btn" onclick="cartManager.filterCategory('tshirts', this)">T-Shirts</button>
+        <button class="cat-btn" onclick="cartManager.filterCategory('headwear', this)">Headwear</button>
+        <button class="cat-btn" onclick="cartManager.filterCategory('stickers', this)">Stickers & Accessories</button>
+      </div>
+
+      <div class="merch-sort-wrapper">
+        <label for="merchSort">Sort by:</label>
+        <select id="merchSort" class="merch-select">
+          <option value="featured">Featured</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid (Matching merchpage-details.png) -->
+    <div class="product-grid" id="productGrid">
+      <!-- Dynamically populated via cart.js with 12 items -->
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-wrapper">
+      <button class="page-btn" aria-label="Previous page">&lt;</button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn" aria-label="Next page">&gt;</button>
+    </div>
+  </main>
+
+  <!-- STORE HIGHLIGHTS BANNER -->
+  <section style="background-color: var(--bg-light); border-top: 1px solid var(--border-light); padding: 40px 0;">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; text-align: center;">
+      <div>
+        <span style="font-size: 28px;">🇯🇵</span>
+        <h4 style="font-family: var(--font-heading); font-size: 15px; font-weight: 800; margin: 8px 0 4px;">Shipped From Tokyo</h4>
+        <p style="font-size: 12px; color: var(--text-muted);">Carefully packed and fulfilled in Shibuya, Tokyo with authentic Japanese care.</p>
+      </div>
+      <div>
+        <span style="font-size: 28px;">✈️</span>
+        <h4 style="font-family: var(--font-heading); font-size: 15px; font-weight: 800; margin: 8px 0 4px;">Worldwide Express Delivery</h4>
+        <p style="font-size: 12px; color: var(--text-muted);">Fast, tracked door-to-door air freight via Japan Post & DHL to over 120 countries.</p>
+      </div>
+      <div>
+        <span style="font-size: 28px;">✨</span>
+        <h4 style="font-family: var(--font-heading); font-size: 15px; font-weight: 800; margin: 8px 0 4px;">Premium Cotton Quality</h4>
+        <p style="font-size: 12px; color: var(--text-muted);">Heavyweight ring-spun combed fabrics built for supreme comfort and lasting fit.</p>
+      </div>
+      <div>
+        <span style="font-size: 28px;">🔒</span>
+        <h4 style="font-family: var(--font-heading); font-size: 15px; font-weight: 800; margin: 8px 0 4px;">Secure Checkout</h4>
+        <p style="font-size: 12px; color: var(--text-muted);">Encrypted Stripe & Apple Pay payment processing for total peace of mind.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REUSABLE SITE FOOTER -->
+  <site-footer></site-footer>
+
+  <!-- REUSABLE GLOBAL MODALS (CART, SEARCH, QUICK VIEW, VIDEO) -->
+  <site-modals></site-modals>
+
+  <script src="js/components.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

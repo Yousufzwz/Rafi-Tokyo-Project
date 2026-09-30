@@ -1,0 +1,55 @@
+<!-- SHOPPING CART SLIDE-OUT DRAWER -->
+<div class="cart-drawer-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header">
+    <h3 class="cart-drawer-title">Your Tokyo Shopping Bag</h3>
+    <button class="cart-close-btn" id="cartCloseBtn">&times;</button>
+  </div>
+  <div class="cart-drawer-items" id="cartItemsList"></div>
+  <div class="cart-drawer-footer">
+    <div class="cart-subtotal-row">
+      <span>Estimated Subtotal:</span>
+      <span id="cartSubtotalAmount">$0.00</span>
+    </div>
+    <p style="font-size:11px; color:#6b7280; margin-bottom:12px;">Taxes and international shipping calculated at checkout.</p>
+    <button class="checkout-btn" onclick="cartManager.checkout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- PRODUCT QUICK VIEW MODAL -->
+<div class="modal-overlay" id="quickViewModal">
+  <div class="modal-content-box">
+    <button class="modal-close-icon" id="modalCloseBtn">&times;</button>
+    <div class="quickview-grid">
+      <div class="quickview-img-box"><img id="qvImage" src="" alt="Preview"></div>
+      <div class="quickview-details">
+        <h2 class="quickview-title" id="qvTitle">Product Title</h2>
+        <div class="quickview-price" id="qvPrice">$0.00</div>
+        <p id="qvDesc" style="font-size:13px; color:#4b5563; line-height:1.6; margin-bottom:16px;"></p>
+        <div class="size-selector-label">Select Size:</div>
+        <div class="size-pills" id="qvSizes"></div>
+        <button class="btn btn-primary" style="width:100%;" onclick="cartManager.addCurrentFromQuickView()">Add to Shopping Bag</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GLOBAL SEARCH MODAL -->
+<div class="modal-overlay" id="searchModal">
+  <div class="search-modal-box">
+    <div class="search-input-wrapper">
+      <svg style="width:20px;height:20px;fill:#6b7280;" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input type="text" id="searchInput" placeholder="Search tips, maps, neighborhoods, merch..." autocomplete="off">
+      <button id="searchCloseBtn" style="font-size:22px; color:#6b7280; padding:0 8px;">&times;</button>
+    </div>
+    <div class="search-results-list" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- YOUTUBE VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal">
+  <div class="video-modal-content">
+    <button id="videoModalClose" style="position:absolute; top:12px; right:12px; z-index:20; background:rgba(0,0,0,0.8); color:#fff; width:32px; height:32px; border-radius:50%; font-size:18px;">&times;</button>
+    <iframe id="videoIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</div>

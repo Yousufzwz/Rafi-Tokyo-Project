@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tokyo Neighborhood Map Guides | Rafi from Tokyo</title>
+  <meta name="description" content="Interactive Tokyo neighborhood guides & curated spot maps by Rafi from Tokyo: Shibuya, Shinjuku, Asakusa, Akihabara, Harajuku, and Tsukiji.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23ff007a'/><text y='.9em' font-size='80' x='10'>🗼</text></svg>">
+</head>
+<body>
+
+  <!-- SITE HEADER / NAVBAR -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-brand">
+        <a href="index.html" class="brand-badge" title="Rafi from Tokyo">
+          <span class="badge-main">RAFI FROM TOKYO</span>
+          <span class="badge-sub">東京 · OFFICIAL</span>
+        </a>
+      </div>
+
+      <nav class="header-nav">
+        <ul class="nav-links">
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="index.html#youtube" class="nav-link">YouTube</a></li>
+          <li><a href="merch.html" class="nav-link">Merch</a></li>
+          <li><a href="tips.html" class="nav-link">Tips</a></li>
+          <li><a href="maps.html" class="nav-link active">Maps</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Search Trigger -->
+        <button class="action-btn header-search-btn" title="Search guides, tips, and merch" aria-label="Search">
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        </button>
+
+        <!-- Social Icons -->
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="social-icon" title="Instagram" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.441-1.44z"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="social-icon" title="Facebook" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+          </a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener" class="social-icon" title="TikTok" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31 0 2.6.22 3.8.64v4.54a7.43 7.43 0 0 1-3.8-1.04v9.64a6.76 6.76 0 1 1-6.76-6.76c.45 0 .89.04 1.32.12v4.44a2.33 2.33 0 1 0 1.01 4.54V0h4.43z"/></svg>
+          </a>
+        </div>
+
+        <!-- Cart Trigger -->
+        <button class="action-btn header-cart-btn" title="View Shopping Bag" aria-label="Cart">
+          <svg viewBox="0 0 24 24"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-1.99.9-1.99 2L3 20c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2l.01-12c0-1.1-.9-2-2.01-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z"/></svg>
+          <span class="cart-badge-count">1</span>
+        </button>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-nav-drawer" id="mobileDrawer">
+    <ul class="nav-links">
+      <li><a href="about.html" class="nav-link">About Rafi</a></li>
+      <li><a href="index.html#youtube" class="nav-link">YouTube Adventures</a></li>
+      <li><a href="merch.html" class="nav-link">Tokyo Merch Shop</a></li>
+      <li><a href="tips.html" class="nav-link">General Tips & Travel Hacks</a></li>
+      <li><a href="maps.html" class="nav-link active">Tokyo Maps & Spot Guides</a></li>
+    </ul>
+
+    <div class="social-links">
+      <a href="https://instagram.com" class="social-icon" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/></svg></a>
+      <a href="https://facebook.com" class="social-icon" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg></a>
+      <a href="https://tiktok.com" class="social-icon" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31 0 2.6.22 3.8.64v4.54a7.43 7.43 0 0 1-3.8-1.04v9.64a6.76 6.76 0 1 1-6.76-6.76c.45 0 .89.04 1.32.12v4.44a2.33 2.33 0 1 0 1.01 4.54V0h4.43z"/></svg></a>
+    </div>
+  </div>
+
+  <!-- MAPS HERO BANNER (Matching mapspage-details.png) -->
+  <section class="page-hero hero-map">
+    <div class="container">
+      <span class="hero-tag">TOKYO NEIGHBORHOOD MAPS · エリア攻略ガイド</span>
+      <h1 class="page-hero-title">RAFI'S <span>TOKYO MAP</span> GUIDE</h1>
+      <p class="page-hero-subtitle">
+        Curated neighborhood walking routes, secret food spots, and video walkthroughs for Tokyo’s most iconic districts.
+      </p>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE LEAFLET TOKYO MAP SECTION -->
+  <div class="container" style="margin-top: 40px;">
+    <div class="map-interactive-container">
+      <div class="map-controls-bar">
+        <div>
+          <span style="font-family:var(--font-heading); font-size:15px; font-weight:800; color:#111827;">
+            🗺️ Interactive Tokyo Spot Navigator
+          </span>
+          <span style="font-size:12px; color:var(--text-muted); margin-left:8px;">Click pins to view spot details & jump to video guides</span>
+        </div>
+        <div class="map-filter-tags">
+          <button class="map-tag-btn active" data-category="all">All Spots</button>
+          <button class="map-tag-btn" data-category="food">Food & Ramen</button>
+          <button class="map-tag-btn" data-category="nightlife">Nightlife & Bars</button>
+          <button class="map-tag-btn" data-category="shopping">Shopping & Anime</button>
+          <button class="map-tag-btn" data-category="culture">Historic & Temples</button>
+        </div>
+      </div>
+      <div id="leafletMap"></div>
+    </div>
+  </div>
+
+  <!-- DUAL GUIDE CARDS LIST (Matching mapspage-details.png screenshot layout) -->
+  <main class="container">
+    <div class="map-guide-list">
+
+      <!-- CARD 1: SHIBUYA -->
+      <div class="map-guide-card" id="guide-shibuya" data-category="food">
+        <!-- Left: Video Thumbnail -->
+        <div class="map-card-left">
+          <div class="video-thumb-box" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
+            <img src="images/hero_rafi.jpg" alt="Shibuya Guide Video">
+            <div class="video-play-overlay">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="video-caption-bar">
+            <h3>SHIBUYA COMPLETE GUIDE: SCRAMBLE TO HIDDEN RAMEN</h3>
+            <p>From the world-famous crossing to 4-seat secret izakayas in Nonbei Yokocho.</p>
+          </div>
+        </div>
+
+        <!-- Right: Spot Map Details -->
+        <div class="map-card-right">
+          <div>
+            <div class="neighborhood-header">
+              <span class="neighborhood-title">SHIBUYA (渋谷)</span>
+              <span class="neighborhood-kanji">JR Yamanote · Hachiko Exit</span>
+            </div>
+            
+            <div class="spot-pin-list">
+              <div class="spot-pin-item">
+                <span class="pin-number">1</span>
+                <div class="spot-pin-info">
+                  <strong>Shibuya Scramble Crossing & Hachiko Statue</strong>
+                  <span>The world’s busiest pedestrian junction; best view from Mag’s Park rooftop.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">2</span>
+                <div class="spot-pin-info">
+                  <strong>Shibuya Sky 360° Open-Air Rooftop</strong>
+                  <span>229 meters high open deck with glass corner hammocks overlooking Mt. Fuji.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">3</span>
+                <div class="spot-pin-info">
+                  <strong>Ichiran Shibuya Back-Alley Branch</strong>
+                  <span>Solo ramen dining booths with private water spigots and customizable spicy broth.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">4</span>
+                <div class="spot-pin-info">
+                  <strong>Nonbei Yokocho (Drunkard's Alley)</strong>
+                  <span>Lantern-lit retro Showa corridor with cozy 5-seat yakitori bars.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card-footer">
+            <button class="map-link-btn" onclick="focusLocation('shibuya')">
+              📍 Pinpoint on Map
+            </button>
+            <button class="btn btn-primary" style="padding:6px 14px; font-size:12px;" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
+              Watch Guide (22m)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2: SHINJUKU -->
+      <div class="map-guide-card" id="guide-shinjuku" data-category="nightlife">
+        <!-- Left: Video Thumbnail -->
+        <div class="map-card-left">
+          <div class="video-thumb-box" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
+            <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=700&q=80" alt="Shinjuku Night Guide">
+            <div class="video-play-overlay">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="video-caption-bar">
+            <h3>SHINJUKU AFTER DARK: GOLDEN GAI & MEMORY LANE</h3>
+            <p>Walking through neon-soaked alleyways, smoky yakitori grills, and rooftop views.</p>
+          </div>
+        </div>
+
+        <!-- Right: Spot Map Details -->
+        <div class="map-card-right">
+          <div>
+            <div class="neighborhood-header">
+              <span class="neighborhood-title">SHINJUKU (新宿)</span>
+              <span class="neighborhood-kanji">East Exit / Kabukicho</span>
+            </div>
+            
+            <div class="spot-pin-list">
+              <div class="spot-pin-item">
+                <span class="pin-number">1</span>
+                <div class="spot-pin-info">
+                  <strong>Golden Gai 200 Mini-Bars</strong>
+                  <span>6 narrow pedestrian alleys packed with artistic, indie watering holes.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">2</span>
+                <div class="spot-pin-info">
+                  <strong>Omoide Yokocho (Memory Lane)</strong>
+                  <span>Charcoal grilled yakitori and cold draft beer under paper red lanterns.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">3</span>
+                <div class="spot-pin-info">
+                  <strong>Tokyo Metropolitan Government Building</strong>
+                  <span>Free 45th-floor observation tower with unobstructed panoramic views.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">4</span>
+                <div class="spot-pin-info">
+                  <strong>Kabukicho Godzilla Road & Tower</strong>
+                  <span>Life-sized giant Godzilla head roaring hourly in Tokyo’s entertainment district.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card-footer">
+            <button class="map-link-btn" onclick="focusLocation('shinjuku')">
+              📍 Pinpoint on Map
+            </button>
+            <button class="btn btn-primary" style="padding:6px 14px; font-size:12px;" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
+              Watch Guide (18m)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3: ASAKUSA -->
+      <div class="map-guide-card" id="guide-asakusa" data-category="culture">
+        <!-- Left: Video Thumbnail -->
+        <div class="map-card-left">
+          <div class="video-thumb-box" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
+            <img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=700&q=80" alt="Asakusa Temple Guide">
+            <div class="video-play-overlay">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="video-caption-bar">
+            <h3>ASAKUSA OLD TOKYO: SENSO-JI & STREET FOOD</h3>
+            <p>Tokyo's oldest temple, giant red paper lantern, and traditional handmade sweets.</p>
+          </div>
+        </div>
+
+        <!-- Right: Spot Map Details -->
+        <div class="map-card-right">
+          <div>
+            <div class="neighborhood-header">
+              <span class="neighborhood-title">ASAKUSA (浅草)</span>
+              <span class="neighborhood-kanji">Ginza Line · Exit 1</span>
+            </div>
+            
+            <div class="spot-pin-list">
+              <div class="spot-pin-item">
+                <span class="pin-number">1</span>
+                <div class="spot-pin-info">
+                  <strong>Senso-ji Temple & Kaminarimon Thunder Gate</strong>
+                  <span>Tokyo’s oldest Buddhist sanctuary with the iconic 700kg giant red lantern.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">2</span>
+                <div class="spot-pin-info">
+                  <strong>Nakamise-Dori Shopping Arcade</strong>
+                  <span>250-meter bustling historic market selling hot melonpan, dango, and senbei crackers.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">3</span>
+                <div class="spot-pin-info">
+                  <strong>Suzukien Asakusa (Level 7 Matcha Gelato)</strong>
+                  <span>The world’s most potent, deeply flavored ceremonial-grade matcha ice cream.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">4</span>
+                <div class="spot-pin-info">
+                  <strong>Sumida River Promenade & Skytree View</strong>
+                  <span>Scenic river walkway with incredible views of the Tokyo Skytree.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card-footer">
+            <button class="map-link-btn" onclick="focusLocation('asakusa')">
+              📍 Pinpoint on Map
+            </button>
+            <button class="btn btn-primary" style="padding:6px 14px; font-size:12px;" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
+              Watch Guide (19m)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 4: AKIHABARA -->
+      <div class="map-guide-card" id="guide-akihabara" data-category="shopping">
+        <!-- Left: Video Thumbnail -->
+        <div class="map-card-left">
+          <div class="video-thumb-box" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
+            <img src="images/tokyo_map_banner.jpg" alt="Akihabara Tech Guide">
+            <div class="video-play-overlay">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="video-caption-bar">
+            <h3>AKIHABARA ELECTRIC TOWN: RETRO GAMES & TECH</h3>
+            <p>Digging through 5 floors of vintage Nintendo cartridges, maid cafes & gachapon.</p>
+          </div>
+        </div>
+
+        <!-- Right: Spot Map Details -->
+        <div class="map-card-right">
+          <div>
+            <div class="neighborhood-header">
+              <span class="neighborhood-title">AKIHABARA (秋葉原)</span>
+              <span class="neighborhood-kanji">Electric Town Exit</span>
+            </div>
+            
+            <div class="spot-pin-list">
+              <div class="spot-pin-item">
+                <span class="pin-number">1</span>
+                <div class="spot-pin-info">
+                  <strong>Super Potato Retro Game Palace</strong>
+                  <span>Retro video game haven with original vintage consoles, Game Boy games & arcade attic.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">2</span>
+                <div class="spot-pin-info">
+                  <strong>Radio Kaikan Mega Hobby Tower</strong>
+                  <span>10 stories of rare anime merchandise, scale figurines, and trading cards.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">3</span>
+                <div class="spot-pin-info">
+                  <strong>Kanda Myojin IT Tech Shrine</strong>
+                  <span>Historic 1,300-year-old shrine where engineers bless computer hardware and servers.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">4</span>
+                <div class="spot-pin-info">
+                  <strong>Gachapon Hall (500 Capsule Machines)</strong>
+                  <span>The granddaddy of all toy capsule vending machine halls in Tokyo.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card-footer">
+            <button class="map-link-btn" onclick="focusLocation('akihabara')">
+              📍 Pinpoint on Map
+            </button>
+            <button class="btn btn-primary" style="padding:6px 14px; font-size:12px;" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
+              Watch Guide (21m)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 5: HARAJUKU -->
+      <div class="map-guide-card" id="guide-harajuku" data-category="shopping">
+        <!-- Left: Video Thumbnail -->
+        <div class="map-card-left">
+          <div class="video-thumb-box" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
+            <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=700&q=80" alt="Harajuku Guide">
+            <div class="video-play-overlay">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="video-caption-bar">
+            <h3>HARAJUKU & CAT STREET: KAWAII TO VINTAGE THRIFTING</h3>
+            <p>From candy-colored sweet crepes to Japanese designer fashion and serene shrines.</p>
+          </div>
+        </div>
+
+        <!-- Right: Spot Map Details -->
+        <div class="map-card-right">
+          <div>
+            <div class="neighborhood-header">
+              <span class="neighborhood-title">HARAJUKU (原宿)</span>
+              <span class="neighborhood-kanji">Takeshita Exit</span>
+            </div>
+            
+            <div class="spot-pin-list">
+              <div class="spot-pin-item">
+                <span class="pin-number">1</span>
+                <div class="spot-pin-info">
+                  <strong>Takeshita Street Kawaii Corridor</strong>
+                  <span>Pedestrian street filled with crepe stands, rainbow cotton candy, and youth fashion.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">2</span>
+                <div class="spot-pin-info">
+                  <strong>Cat Street Boutique Promenade</strong>
+                  <span>Hidden hip promenade linking Harajuku to Shibuya with indie Japanese streetwear shops.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">3</span>
+                <div class="spot-pin-info">
+                  <strong>Meiji Jingu Sacred Forest Shrine</strong>
+                  <span>Giant wooden torii gates surrounded by a peaceful 170-acre dense evergreen forest.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">4</span>
+                <div class="spot-pin-info">
+                  <strong>Chop Coffee & Omotesando Alleyways</strong>
+                  <span>Artisan third-wave coffee roasters tucked in quiet residential backstreets.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card-footer">
+            <button class="map-link-btn" onclick="focusLocation('harajuku')">
+              📍 Pinpoint on Map
+            </button>
+            <button class="btn btn-primary" style="padding:6px 14px; font-size:12px;" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
+              Watch Guide (17m)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 6: TSUKIJI -->
+      <div class="map-guide-card" id="guide-tsukiji" data-category="food">
+        <!-- Left: Video Thumbnail -->
+        <div class="map-card-left">
+          <div class="video-thumb-box" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
+            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=80" alt="Tsukiji Market">
+            <div class="video-play-overlay">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="video-caption-bar">
+            <h3>TSUKIJI OUTER MARKET BREAKFAST STREET FOOD CRAWL</h3>
+            <p>Giant oysters, A5 Wagyu beef skewers, sweet tamagoyaki, and ultra-fresh tuna bowls.</p>
+          </div>
+        </div>
+
+        <!-- Right: Spot Map Details -->
+        <div class="map-card-right">
+          <div>
+            <div class="neighborhood-header">
+              <span class="neighborhood-title">TSUKIJI (築地)</span>
+              <span class="neighborhood-kanji">Oedo Line · Tsukijishijo Exit</span>
+            </div>
+            
+            <div class="spot-pin-list">
+              <div class="spot-pin-item">
+                <span class="pin-number">1</span>
+                <div class="spot-pin-info">
+                  <strong>Tsukiji Outer Seafood Street Market</strong>
+                  <span>Over 400 wholesale seafood stalls, sushi counters, and street food carts.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">2</span>
+                <div class="spot-pin-info">
+                  <strong>Yamacho Tamagoyaki Skewers</strong>
+                  <span>Sweet Japanese rolled omelet freshly made on a wooden stick for only ¥150.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">3</span>
+                <div class="spot-pin-info">
+                  <strong>Sashimi Kaisendon Seafood Bowls</strong>
+                  <span>Steaming sushi rice piled high with fresh otoro tuna, Hokkaido uni, and salmon roe.</span>
+                </div>
+              </div>
+              <div class="spot-pin-item">
+                <span class="pin-number">4</span>
+                <div class="spot-pin-info">
+                  <strong>Namiyoke Inari Shrine</strong>
+                  <span>Historic 17th-century shrine built to pacify ocean waves and protect seafarers.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card-footer">
+            <button class="map-link-btn" onclick="focusLocation('tsukiji')">
+              📍 Pinpoint on Map
+            </button>
+            <button class="btn btn-primary" style="padding:6px 14px; font-size:12px;" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
+              Watch Guide (15m)
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- SITE FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-badge">
+            <span class="badge-main">RAFI FROM TOKYO</span>
+            <span class="badge-sub">東京 · OFFICIAL</span>
+          </div>
+        </div>
+        <div class="footer-nav">
+          <a href="about.html" class="footer-link">About</a>
+          <a href="merch.html" class="footer-link">Merch</a>
+          <a href="tips.html" class="footer-link">General Tips</a>
+          <a href="maps.html" class="footer-link">Tokyo Maps</a>
+          <a href="index.html#youtube" class="footer-link">YouTube</a>
+          <a href="about.html#contact" class="footer-link">Contact & Inquiries</a>
+        </div>
+        <div class="footer-socials">
+          <a href="https://instagram.com" class="footer-social-icon" aria-label="Instagram"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/></svg></a>
+          <a href="https://facebook.com" class="footer-social-icon" aria-label="Facebook"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg></a>
+          <a href="https://tiktok.com" class="footer-social-icon" aria-label="TikTok"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;"><path d="M12.525.02c1.31 0 2.6.22 3.8.64v4.54a7.43 7.43 0 0 1-3.8-1.04v9.64a6.76 6.76 0 1 1-6.76-6.76c.45 0 .89.04 1.32.12v4.44a2.33 2.33 0 1 0 1.01 4.54V0h4.43z"/></svg></a>
+          <a href="https://youtube.com" class="footer-social-icon" aria-label="YouTube"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rafi from Tokyo. All rights reserved. Tokyo, Japan.</div>
+        <div>Designed with ❤️ for Tokyo travelers worldwide · ラフィ東京</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER & MODALS -->
+  <div class="cart-drawer-overlay" id="cartOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3 class="cart-drawer-title">Your Tokyo Shopping Bag</h3>
+      <button class="cart-close-btn" id="cartCloseBtn">&times;</button>
+    </div>
+    <div class="cart-drawer-items" id="cartItemsList"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-subtotal-row">
+        <span>Estimated Subtotal:</span>
+        <span id="cartSubtotalAmount">$0.00</span>
+      </div>
+      <p style="font-size:11px; color:#6b7280; margin-bottom:12px;">Taxes and international shipping calculated at checkout.</p>
+      <button class="checkout-btn" onclick="cartManager.checkout()">Proceed to Checkout →</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="searchModal">
+    <div class="search-modal-box">
+      <div class="search-input-wrapper">
+        <svg style="width:20px;height:20px;fill:#6b7280;" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="text" id="searchInput" placeholder="Search tips, maps, neighborhoods, merch..." autocomplete="off">
+        <button id="searchCloseBtn" style="font-size:22px; color:#6b7280; padding:0 8px;">&times;</button>
+      </div>
+      <div class="search-results-list" id="searchResults"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="videoModal">
+    <div class="video-modal-content">
+      <button id="videoModalClose" style="position:absolute; top:12px; right:12px; z-index:20; background:rgba(0,0,0,0.8); color:#fff; width:32px; height:32px; border-radius:50%; font-size:18px;">&times;</button>
+      <iframe id="videoIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/maps.js"></script>
+</body>
+</html>

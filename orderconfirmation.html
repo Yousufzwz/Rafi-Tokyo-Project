@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Order Confirmed | PAOLO fromTOKYO</title>
+
+  <link
+    rel="stylesheet"
+    href="/css/orderconfirmation.css"
+  >
+
+</head>
+
+
+<body>
+
+  <!-- BRAND -->
+
+  <div class="brand-header">
+
+    <div class="brand-logo">
+      <div class="brand-main">
+        PAOLO
+      </div>
+
+      <div class="brand-sub">
+        fromTOKYO
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- MAIN -->
+
+  <main class="confirmation-container">
+
+    <div
+      id="confirmationPage"
+      class="confirmation-card"
+    >
+
+      <!-- =========================================
+           SUCCESS HEADER
+      ========================================== -->
+
+      <section class="success-banner">
+
+        <div class="success-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+            />
+
+            <path
+              d="M8 12.5l2.5 2.5L16.5 9"
+            />
+          </svg>
+
+        </div>
+
+
+        <div class="confirmed-label">
+          ORDER CONFIRMED
+        </div>
+
+
+        <h1>
+          Thank You,
+          <span id="customerName">
+            Customer
+          </span>!
+        </h1>
+
+
+        <p>
+          Your Tokyo order has been placed
+          successfully via
+          <strong>
+            Cash on Delivery (COD)
+          </strong>.
+        </p>
+
+
+        <div class="order-reference">
+
+          Order Reference:
+          <strong id="orderId">
+            #----
+          </strong>
+
+        </div>
+
+      </section>
+
+
+      <!-- =========================================
+           PAGE CONTENT
+      ========================================== -->
+
+      <div class="confirmation-content">
+
+
+        <!-- =======================================
+             COD NOTICE
+        ======================================== -->
+
+        <section class="cod-notice">
+
+          <div class="cod-notice-left">
+
+            <div class="cod-circle">
+
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <rect
+                  x="3"
+                  y="6"
+                  width="18"
+                  height="12"
+                  rx="2"
+                />
+
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="3"
+                />
+
+                <path
+                  d="M7 9h.01M17 15h.01"
+                />
+              </svg>
+
+            </div>
+
+
+            <div>
+
+              <div class="cod-label">
+                PAYMENT METHOD
+              </div>
+
+              <div class="cod-title">
+                Cash on Delivery (COD)
+              </div>
+
+              <div class="cod-description">
+                Our courier will collect cash at
+                your doorstep. Please have exact
+                change ready.
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="amount-due">
+
+            <div>
+              Amount Due on Arrival
+            </div>
+
+            <strong id="amountDue">
+              USD $0.00
+            </strong>
+
+          </div>
+
+        </section>
+
+
+        <!-- =======================================
+             DELIVERY TRACKER
+        ======================================== -->
+
+        <section class="tracker-section">
+
+          <h2 class="minor-heading">
+            Delivery Progress Tracker
+          </h2>
+
+
+          <div class="tracker-grid">
+
+
+            <!-- STEP 1 -->
+
+            <div class="tracker-item confirmed">
+
+              <div class="tracker-title">
+
+                <svg viewBox="0 0 24 24">
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                  <path
+                    d="M8 12l2.5 2.5L16 9"
+                  />
+                </svg>
+
+                <span>
+                  1. Confirmed
+                </span>
+
+              </div>
+
+              <p>
+                Order logged into Tokyo system
+              </p>
+
+            </div>
+
+
+            <!-- STEP 2 -->
+
+            <div class="tracker-item packaging">
+
+              <div class="tracker-title">
+
+                <svg
+                  class="sparkle-icon"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2l1.3 5.7L19 9l-5.7 1.3L12 16l-1.3-5.7L5 9l5.7-1.3L12 2z"
+                  />
+
+                  <path
+                    d="M19 15l.7 3.3L23 19l-3.3.7L19 23l-.7-3.3L15 19l3.3-.7L19 15z"
+                  />
+                </svg>
+
+                <span>
+                  2. Packaging
+                </span>
+
+              </div>
+
+              <p>
+                Packing in Tokyo
+              </p>
+
+            </div>
+
+
+            <!-- STEP 3 -->
+
+            <div class="tracker-item pending">
+
+              <div class="tracker-title">
+
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M3 17h13V5H3v12z"
+                  />
+
+                  <path
+                    d="M16 8h3l2 3v6h-5V8z"
+                  />
+
+                  <circle
+                    cx="7"
+                    cy="18"
+                    r="2"
+                  />
+
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="2"
+                  />
+                </svg>
+
+                <span>
+                  3. In Transit
+                </span>
+
+              </div>
+
+              <p id="transitText">
+                Flight to your country
+              </p>
+
+            </div>
+
+
+            <!-- STEP 4 -->
+
+            <div class="tracker-item pending">
+
+              <div class="tracker-title">
+
+                <svg viewBox="0 0 24 24">
+                  <rect
+                    x="3"
+                    y="6"
+                    width="18"
+                    height="12"
+                    rx="2"
+                  />
+
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="3"
+                  />
+                </svg>
+
+                <span>
+                  4. COD Delivery
+                </span>
+
+              </div>
+
+              <p>
+                Doorstep cash collection
+              </p>
+
+            </div>
+
+
+          </div>
+
+        </section>
+
+
+        <!-- =======================================
+             SHIPPING & CONTACT
+        ======================================== -->
+
+        <section class="info-grid">
+
+
+          <!-- ADDRESS -->
+
+          <div class="info-box">
+
+            <h3>
+
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1116 0z"
+                />
+
+                <circle
+                  cx="12"
+                  cy="10"
+                  r="2.5"
+                />
+              </svg>
+
+              Delivery Address
+
+            </h3>
+
+
+            <div class="address-content">
+
+              <strong id="addressName">
+                —
+              </strong>
+
+              <span id="address1">
+                —
+              </span>
+
+              <span
+                id="address2"
+                class="optional-line"
+              >
+              </span>
+
+              <span id="addressCity">
+                —
+              </span>
+
+              <strong id="addressCountry">
+                —
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <!-- CONTACT -->
+
+          <div class="info-box">
+
+            <h3>
+
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M22 16.92v3a2 2 0 01-2.18 2A19.8 19.8 0 013 5.18 2 2 0 015 3h3a2 2 0 012 1.72 12.5 12.5 0 00.7 2.81 2 2 0 01-.45 2.11L9 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.5 12.5 0 002.81.7A2 2 0 0122 16.92z"
+                />
+              </svg>
+
+              Courier Contact Information
+
+            </h3>
+
+
+            <div class="contact-content">
+
+              <div class="contact-line">
+
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 01-2.18 2A19.8 19.8 0 013 5.18 2 2 0 015 3h3a2 2 0 012 1.72 12.5 12.5 0 00.7 2.81 2 2 0 01-.45 2.11L9 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.5 12.5 0 002.81.7A2 2 0 0122 16.92z"
+                  />
+                </svg>
+
+                <strong id="phone">
+                  —
+                </strong>
+
+              </div>
+
+
+              <div class="contact-line">
+
+                <svg viewBox="0 0 24 24">
+                  <rect
+                    x="3"
+                    y="5"
+                    width="18"
+                    height="14"
+                    rx="2"
+                  />
+
+                  <path
+                    d="M3 7l9 6 9-6"
+                  />
+                </svg>
+
+                <span id="email">
+                  —
+                </span>
+
+              </div>
+
+
+              <div
+                id="notesBox"
+                class="customer-note hidden"
+              >
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =======================================
+             ITEMS
+        ======================================== -->
+
+        <section class="items-section">
+
+          <h2 class="minor-heading">
+            Items In This Package
+          </h2>
+
+
+          <div
+            id="orderItems"
+            class="order-items"
+          >
+          </div>
+
+
+          <!-- TOTALS -->
+
+          <div class="receipt-totals">
+
+
+            <div class="receipt-row">
+
+              <span>
+                Subtotal:
+              </span>
+
+              <strong id="receiptSubtotal">
+                $0.00
+              </strong>
+
+            </div>
+
+
+            <div
+              id="receiptDiscountRow"
+              class="receipt-row discount-row hidden"
+            >
+
+              <span>
+                Discount:
+              </span>
+
+              <strong id="receiptDiscount">
+                -$0.00
+              </strong>
+
+            </div>
+
+
+            <div class="receipt-row">
+
+              <span>
+                Standard Express Shipping:
+              </span>
+
+              <strong class="free">
+                FREE
+              </strong>
+
+            </div>
+
+
+            <div class="receipt-row">
+
+              <span>
+                Payment Processing
+                (Cash on Delivery):
+              </span>
+
+              <strong>
+                $0.00
+              </strong>
+
+            </div>
+
+
+            <div class="receipt-total">
+
+              <span>
+                Total Cash Due:
+              </span>
+
+              <strong id="receiptTotal">
+                USD $0.00
+              </strong>
+
+            </div>
+
+
+          </div>
+
+        </section>
+
+
+        <!-- =======================================
+             ACTIONS
+        ======================================== -->
+
+        <div class="action-buttons">
+
+
+          <button
+            type="button"
+            id="continueShoppingBtn"
+            class="continue-shopping-btn"
+          >
+
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M6 7h15l-2 10H8L6 7z"
+              />
+
+              <path
+                d="M6 7L4 3H2"
+              />
+
+              <circle
+                cx="9"
+                cy="20"
+                r="1"
+              />
+
+              <circle
+                cx="18"
+                cy="20"
+                r="1"
+              />
+
+            </svg>
+
+            <span>
+              Continue Shopping
+            </span>
+
+          </button>
+
+
+          <button
+            type="button"
+            id="printReceiptBtn"
+            class="print-btn"
+          >
+
+            <svg viewBox="0 0 24 24">
+              <polyline
+                points="6 9 6 2 18 2 18 9"
+              />
+
+              <path
+                d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"
+              />
+
+              <rect
+                x="6"
+                y="14"
+                width="12"
+                height="8"
+              />
+
+            </svg>
+
+            <span>
+              Print Receipt
+            </span>
+
+          </button>
+
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+
+    <!-- NO ORDER -->
+
+    <div
+      id="noOrder"
+      class="no-order hidden"
+    >
+
+      <h2>
+        No order found
+      </h2>
+
+      <p>
+        We couldn't find a recent order to display.
+      </p>
+
+      <button
+        type="button"
+        id="returnStoreBtn"
+      >
+        Return to Store
+      </button>
+
+    </div>
+
+
+    <!-- SUPPORT -->
+
+    <div class="support-note">
+
+      <p>
+        Questions about your shipment or
+        Cash on Delivery?
+      </p>
+
+      <p>
+        Contact Tokyo Support:
+        <span>
+          orders@paolofromtokyo.com
+        </span>
+      </p>
+
+    </div>
+
+  </main>
+
+
+  <script src="js/orderconfirmation.js"></script>
+
+</body>
+
+</html>
